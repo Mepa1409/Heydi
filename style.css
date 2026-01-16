@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap');
+
+:root {
+    --bg-color: #afeeee;      /* Azul Aguamarina Pastel */
+    --envelope-black: #1a1a1a; /* Negro para el sobre */
+    --gold: #d4af37;          /* Dorado para la tapa */
+    --heart-purple: #9b59b6;  /* Morado para el corazón central */
+    --heart-pastel: #d7bde2;  /* Morado pastel para los corazones del fondo */
+    --text-color: #333;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    /* Fondo decorado con corazones morados pastel */
+    background-image: radial-gradient(var(--heart-pastel) 10%, transparent 10%), 
+                      radial-gradient(var(--heart-pastel) 10%, transparent 10%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.envelop-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+/* El Sobre Negro */
+.envelop {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: var(--envelope-black);
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* La Tapa Dorada */
+.front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 115px solid var(--gold);
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    transition: transform 0.5s ease;
+    transform-origin: top;
+}
+
+/* La Carta Interior */
+.letter {
+    position: absolute;
+    top: 5px;
+    left: 15px;
+    width: 270px;
+    height: 185px;
+    background-color: white;
+    z-index: 2;
+    transition: transform 0.5s ease;
+    padding: 15px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+.text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-color);
+    overflow-y: auto;
+    max-height: 100%;
+}
+
+.text strong {
+    color: var(--heart-purple);
+    font-size: 16px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* El Corazón Morado del centro */
+.heart {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 35px;
+    height: 35px;
+    background-color: var(--heart-purple);
+    z-index: 4;
+    transition: 0.4s;
+}
+
+.heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background-color: var(--heart-purple);
+    border-radius: 50%;
+}
+
+.heart::before { top: -18px; left: 0; }
+.heart::after { left: -18px; top: 0; }
+
+/* Animación de apertura */
+.envelop-wrapper.open .front {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelop-wrapper.open .letter {
+    transform: translateY(-160px);
+    height: 330px; /* Se alarga para que se lea todo el mensaje */
+    z-index: 2;
+}
+
+.envelop-wrapper.open .heart {
+    opacity: 0;
+}
+
+.instruccion {
+    margin-top: 50px;
+    color: #1a1a1a;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
